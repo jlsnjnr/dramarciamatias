@@ -1,26 +1,160 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Neutrals */
+  --ivory: #F5F0E6;
+  --ivory-soft: #FBF7EF;
+  --cream: #EFE6D4;
+
+  /* Brand */
+  --emerald-900: #0E2A24;
+  --emerald-800: #143A31;
+  --emerald-700: #1C4A3E;
+  --emerald-600: #2A6555;
+
+  /* Accent */
+  --gold-500: #C9A961;
+  --gold-400: #D9BE7C;
+  --gold-300: #E6CF99;
+
+  /* Text */
+  --ink-900: #0F1A17;
+  --ink-700: #2A3A34;
+  --ink-500: #5A6A63;
+  --ink-300: #8C9994;
+
+  --background: var(--ivory);
+  --foreground: var(--ink-900);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+
+  --color-ivory: var(--ivory);
+  --color-ivory-soft: var(--ivory-soft);
+  --color-cream: var(--cream);
+
+  --color-emerald-900: var(--emerald-900);
+  --color-emerald-800: var(--emerald-800);
+  --color-emerald-700: var(--emerald-700);
+  --color-emerald-600: var(--emerald-600);
+
+  --color-gold-500: var(--gold-500);
+  --color-gold-400: var(--gold-400);
+  --color-gold-300: var(--gold-300);
+
+  --color-ink-900: var(--ink-900);
+  --color-ink-700: var(--ink-700);
+  --color-ink-500: var(--ink-500);
+  --color-ink-300: var(--ink-300);
+
+  --font-display: var(--font-cormorant);
+  --font-sans: var(--font-inter);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  font-feature-settings: "ss01", "cv11";
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: var(--font-cormorant), ui-serif, Georgia, serif;
+  letter-spacing: -0.01em;
+}
+
+.container-page {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .container-page { padding-inline: 2rem; }
+}
+
+.section-pad {
+  padding-block: 5rem;
+}
+@media (min-width: 768px) {
+  .section-pad { padding-block: 7rem; }
+}
+
+/* Decorative gold rule */
+.gold-rule {
+  height: 1px;
+  width: 3rem;
+  background: linear-gradient(90deg, var(--gold-500), transparent);
+}
+
+/* Noise / grain overlay for hero depth */
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(14,42,36,0.06) 1px, transparent 1px);
+  background-size: 3px 3px;
+  mix-blend-mode: multiply;
+  opacity: 0.5;
+}
+
+/* Hero: entrada só via CSS (evita mismatch de hidratação com Framer Motion) */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes hero-enter {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .hero-enter {
+    animation: hero-enter 0.65s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+
+  .hero-enter-delay-sm {
+    animation-delay: 0.1s;
+  }
+
+  .hero-enter-delay-md {
+    animation-delay: 0.22s;
+  }
+
+  .hero-enter-delay-lg {
+    animation-delay: 0.34s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-enter,
+  .hero-enter-delay-sm,
+  .hero-enter-delay-md,
+  .hero-enter-delay-lg {
+    animation: none;
+  }
+}
+
+/* Selection */
+::selection {
+  background: var(--emerald-800);
+  color: var(--ivory);
+}
+
+/* Focus ring */
+:focus-visible {
+  outline: 2px solid var(--gold-500);
+  outline-offset: 3px;
+  border-radius: 4px;
 }

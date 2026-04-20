@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="12" fill="#0E2A24"/>
+  <g stroke="#C9A961" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <!-- coluna central -->
+    <path d="M32 14 V50"/>
+    <!-- base -->
+    <path d="M22 52 H42"/>
+    <!-- travessa superior -->
+    <path d="M14 20 H50"/>
+    <!-- cordas para os pratos -->
+    <path d="M18 20 L14 30"/>
+    <path d="M18 20 L22 30"/>
+    <path d="M46 20 L42 30"/>
+    <path d="M46 20 L50 30"/>
+  </g>
+  <!-- pratos da balança -->
+  <path d="M12 30 Q18 38 24 30 Z" fill="#C9A961"/>
+  <path d="M40 30 Q46 38 52 30 Z" fill="#C9A961"/>
+  <!-- ponto de equilíbrio -->
+  <circle cx="32" cy="14" r="2.4" fill="#C9A961"/>
+</svg>
